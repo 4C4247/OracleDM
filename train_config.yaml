@@ -1,0 +1,72 @@
+# Reference training hyperparameters for OracleDM
+
+project:
+  name: OracleDM
+  seed: 42
+  device: cuda
+
+# Image settings
+data:
+  hr_size: 128
+  lr_size: 16
+  num_workers: 8
+
+# Backbone and diffusion
+model:
+  base_ch: 64
+  ch_mult: [1, 2, 2, 4]
+  num_res_blocks: 2
+  timesteps: 1000
+
+# Structural formation
+stage1:
+  epochs: 200
+  batch_size: 16
+  lr: 0.0001
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  dirty_prob: 0.5
+  drop_prob: 0.1
+  comp_prob: 0.3
+  w_edge: 0.5
+  w_occ: 0.5
+  w_skel: 0.5
+  save_every: 5
+
+# Auxiliary glyph encoder
+glyph_encoder:
+  epochs: 40
+  batch_size: 256
+  lr: 0.0015
+  weight_decay: 0.0001
+  val_frac: 0.15
+
+# Glyph identity
+stage2:
+  epochs: 40
+  batch_size: 64
+  lr: 0.00003
+  weight_decay: 0.0001
+  glyph_ratio: 0.4
+  w_perc: 0.1
+  w_rec: 0.1
+  perc_max_t: 300
+
+# Edge refinement
+stage3:
+  epochs: 4
+  batch_size: 64
+  lr: 0.00003
+  w_edge_roll: 0.5
+  w_roll: 0.0
+  w_x0: 0.0
+  w_fill: 0.0
+
+# DDIM inference
+inference:
+  steps: 25
+  guidance_scale: 1.0
+  seed: 42
+  cleanup: 1
+  deburr: 0
+  solidify: 1
